@@ -2366,3 +2366,15 @@ msgstr "Etiquetas do fluxo de trabalho"
 
 msgid "L'etiqueta «En espera» queda protegida i separada de les etiquetes habituals de les targetes."
 msgstr "A etiqueta «Em espera» fica protegida e separada das etiquetas habituais dos cartões."
+
+msgid "Sincronització amb Android"
+msgstr "Sincronização com Android"
+
+msgid "Les targetes que mous a una altra columna i arxives alhora ja no es queden a la columna d'origen a Deck per a Android."
+msgstr "Os cartões que moves para outra coluna e arquivas ao mesmo tempo já não ficam na coluna de origem no Deck para Android."
+
+msgid "Contorns sencers"
+msgstr "Contornos completos"
+
+msgid "Els contorns del focus i de les zones on deixes targetes queden sencers dins de les columnes i de les seccions plegables."
+msgstr "Os contornos do foco e das zonas onde largas cartões ficam completos dentro das colunas e das secções recolhíveis."

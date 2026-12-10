@@ -2366,3 +2366,15 @@ msgstr "Lan-fluxuaren etiketak"
 
 msgid "L'etiqueta «En espera» queda protegida i separada de les etiquetes habituals de les targetes."
 msgstr "«Zain» etiketa babestuta dago, eta txartelen ohiko etiketetatik bereizita."
+
+msgid "Sincronització amb Android"
+msgstr "Android-ekin sinkronizatzea"
+
+msgid "Les targetes que mous a una altra columna i arxives alhora ja no es queden a la columna d'origen a Deck per a Android."
+msgstr "Beste zutabe batera eraman eta aldi berean artxibatzen dituzun txartelak ez dira jada jatorrizko zutabean geratzen Android-erako Deck-en."
+
+msgid "Contorns sencers"
+msgstr "Ertz osoak"
+
+msgid "Els contorns del focus i de les zones on deixes targetes queden sencers dins de les columnes i de les seccions plegables."
+msgstr "Fokuaren ertzak eta txartelak uzteko guneenak osorik ikusten dira zutabeen eta atal tolesgarrien barruan."

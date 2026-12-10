@@ -2824,3 +2824,15 @@ msgstr ""
 
 msgid "L'etiqueta «En espera» queda protegida i separada de les etiquetes habituals de les targetes."
 msgstr ""
+
+msgid "Sincronització amb Android"
+msgstr ""
+
+msgid "Les targetes que mous a una altra columna i arxives alhora ja no es queden a la columna d'origen a Deck per a Android."
+msgstr ""
+
+msgid "Contorns sencers"
+msgstr ""
+
+msgid "Els contorns del focus i de les zones on deixes targetes queden sencers dins de les columnes i de les seccions plegables."
+msgstr ""

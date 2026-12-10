@@ -2366,3 +2366,15 @@ msgstr "Workflow labels"
 
 msgid "L'etiqueta «En espera» queda protegida i separada de les etiquetes habituals de les targetes."
 msgstr "The “On hold” label is protected and kept separate from ordinary card labels."
+
+msgid "Sincronització amb Android"
+msgstr "Android sync"
+
+msgid "Les targetes que mous a una altra columna i arxives alhora ja no es queden a la columna d'origen a Deck per a Android."
+msgstr "Cards you move to another column and archive at the same time no longer stay in their original column in Deck for Android."
+
+msgid "Contorns sencers"
+msgstr "Complete outlines"
+
+msgid "Els contorns del focus i de les zones on deixes targetes queden sencers dins de les columnes i de les seccions plegables."
+msgstr "Focus outlines and drop-zone outlines stay complete inside columns and collapsible sections."
