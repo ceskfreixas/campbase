@@ -71,9 +71,16 @@ def move_to_archive(api, board, target, current, payload, checkpoint):
                    archive_base={key: current.get(key) for key in ('stackId', 'order', 'archived')})
     plan = payload['archive_order']
     mover = next(entry for entry in plan if entry['id'] == current['id'])
-    result = api.update_card(board, current['stackId'], current['id'],
-                             {'stackId': target, 'order': mover['order'], 'archived': True},
-                             payload['archive_base'], payload.get('force', False))
+    base = dict(payload['archive_base'])
+    fields = {'stackId': target, 'order': mover['order']}
+    if current['stackId'] != target and (payload.get('source_archive_started') or not current.get('archived')):
+        if not current.get('archived'):
+            checkpoint(source_archive_started=True)
+            current = api.set_archived(board, current['stackId'], current['id'], True, current=current)
+        base['archived'] = True
+    if not current.get('archived'):
+        fields['archived'] = True
+    result = api.update_card(board, current['stackId'], current['id'], fields, base, payload.get('force', False))
     # Confirm each changed neighbour against its original or already-applied
     # position. No restore/rearchive cycle and no reads for unaffected cards.
     for entry in plan:

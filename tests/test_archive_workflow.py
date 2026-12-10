@@ -252,6 +252,28 @@ class ArchiveUndoTests(unittest.TestCase):
   writes=len(self.server.writes);self.engine._send_pending()
   self.assertEqual(len(self.server.writes),writes);self.assertFalse(self.store.operations())
 
+ def test_cross_column_archive_marks_the_source_column_before_moving(self):
+  self.action(archived=True);self.engine._send_pending()
+  self.assertFalse(self.store.operations())
+  paths=[path for path,_ in self.server.writes]
+  self.assertTrue(paths[0].endswith('/stacks/10/cards/99/archive'))
+  self.assertTrue(paths[1].endswith('/stacks/20/cards/99'));self.assertNotIn('archived',self.server.writes[1][1])
+  self.assertEqual((self.server.cards[99]['stackId'],self.server.cards[99]['archived']),(20,True))
+  self.assertEqual(self.server.cards[99]['description'],'Preserve')
+
+ def test_cross_column_archive_resumes_after_a_lost_source_archive_response(self):
+  self.action(archived=True);request=self.api.request
+  def lose_response(method,path,*args,**kwargs):
+   result=request(method,path,*args,**kwargs)
+   if method=='PUT' and path.endswith('/archive'):raise OfflineError('lost response')
+   return result
+  with patch.object(self.api,'request',side_effect=lose_response):
+   with self.assertRaises(OfflineError):self.engine._send_pending()
+  self.assertEqual((self.server.cards[99]['stackId'],self.server.cards[99]['archived']),(10,True))
+  self.engine._send_pending();self.assertFalse(self.store.operations())
+  self.assertEqual((self.server.cards[99]['stackId'],self.server.cards[99]['archived']),(20,True))
+  self.assertEqual(sum(path.endswith('/archive') for path,_ in self.server.writes),1)
+
  def test_direct_archive_neighbor_conflict_preserves_the_remote_change(self):
   self.server.cards[50]=dict(self.server.cards[99],id=50,stackId=20,archived=True)
   self.store.put('snapshot',self.api.fetch());self.action(archived=True)
